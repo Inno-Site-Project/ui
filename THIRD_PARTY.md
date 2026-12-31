@@ -8,9 +8,8 @@
 | lucide-react | ISC |
 | class-variance-authority | Apache-2.0 |
 | clsx | MIT |
-| tailwind-merge | MIT |
 
-В готовый `styles.css` входят базовые стили Tailwind CSS (MIT, Tailwind Labs, Inc.) и анимации tw-animate-css (MIT).
+Готовые `styles.css` и `styles.layer.css` собраны из Tailwind CSS (MIT, © Tailwind Labs, Inc.) и анимаций tw-animate-css (MIT, © Wombosvideo). Соединение классов в `dist/lib/merge.js` построено по правилам tailwind-merge (MIT, © Dany Castillo). Сами эти пакеты не нужны.
 
 Приёмы сборки компонентов (Radix, варианты через class-variance-authority) взяты из [shadcn/ui](https://github.com/shadcn-ui/ui), MIT, © 2023 shadcn:
 

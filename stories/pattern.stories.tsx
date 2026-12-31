@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Art, ProductScene, RouteLine, Street, Tiles, Town, Waves, type PatternTone } from "../src/components/pattern";
+import { cn } from "../src";
 
 const meta: Meta = { title: "Узоры" };
 export default meta;
@@ -14,7 +15,7 @@ export const Patterns: StoryObj = {
       {[Street, Tiles, Waves, RouteLine].map((P, i) => (
         <div key={i} className="grid gap-4 lg:grid-cols-4">
           {tones.map((t) => (
-            <div key={t} className={`flex h-[200px] items-end overflow-hidden rounded-2xl ${bg[t]}`}>
+            <div key={t} className={cn("flex h-[200px] items-end overflow-hidden rounded-2xl", bg[t])}>
               <P tone={t} />
             </div>
           ))}
@@ -29,7 +30,7 @@ export const Scenes: StoryObj = {
   render: () => (
     <div className="grid gap-4 lg:grid-cols-3">
       {(["id", "crm", "legal", "support", "net", "site"] as const).map((p) => (
-        <div key={p} className={`overflow-hidden rounded-2xl ${{ id: bg.orange, crm: bg.peach, legal: bg.quiet, support: bg.quiet, net: bg.dark, site: bg.orange }[p]}`}>
+        <div key={p} className={cn("overflow-hidden rounded-2xl", { id: bg.orange, crm: bg.peach, legal: bg.quiet, support: bg.quiet, net: bg.dark, site: bg.orange }[p])}>
           <ProductScene product={p} />
         </div>
       ))}
@@ -46,7 +47,7 @@ export const States: StoryObj = {
           <Art kind={k} width={240} />
         </div>
       ))}
-      <div className={`rounded-2xl p-6 ${bg.orange}`}>
+      <div className={cn("rounded-2xl p-6", bg.orange)}>
         <Town tone="orange" />
       </div>
     </div>

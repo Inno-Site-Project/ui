@@ -8,11 +8,12 @@
  *
  * Для сайтов компаний есть вторая библиотека: @innomart/corporate-ui (квадратный вид innomart.uz).
  *
- * Подключение (Tailwind v4):
+ * Подключение исходников в монорепозитории (Tailwind v4):
  *   @import "tailwindcss";
  *   @import "tw-animate-css";
  *   @import "@innomart/ui/styles/tokens.css";
- * В пакете npm этот файл сам показывает Tailwind, где лежат компоненты. В монорепозитории добавьте @source на packages/ui/src.
+ * и @source на папку src этого пакета. Пакету npm Tailwind не нужен: scripts/atomic.mjs собирает готовый CSS,
+ * а переменные ниже получают там приставку --iu-.
  * Шрифты: Onest 400–700 (next/font, переменная --font-ui) и Unbounded 600 (--font-title), или Google Fonts.
  * Заголовок и крупная сумма: класс type-display.
  */

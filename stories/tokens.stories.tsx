@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { cn } from "../src";
 
 const meta = { title: "Токены", parameters: { layout: "padded" } } satisfies Meta;
 export default meta;
@@ -40,7 +41,7 @@ export const Radii: Story = {
       <div className="flex flex-wrap gap-4">
         {([["rounded-xs", 8], ["rounded-md", 14], ["rounded-lg", 16], ["rounded-xl", 20], ["rounded-2xl", 28], ["rounded-full", 999]] as const).map(([k, px]) => (
           <div key={k} className="grid place-items-center gap-1 text-xs">
-            <div className={`size-16 border border-border-strong bg-surface ${k}`} />
+            <div className={cn("size-16 border border-border-strong bg-surface", k)} />
             {k} · {px}
           </div>
         ))}
