@@ -1,0 +1,65 @@
+import * as React from "react";
+import { Slot } from "radix-ui";
+import { Loader2 } from "lucide-react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "../lib/utils";
+
+export const buttonVariants = cva(
+  "inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-md text-sm font-semibold transition-colors outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-[18px] [&_svg]:shrink-0 cursor-pointer select-none",
+  {
+    variants: {
+      variant: {
+        primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        brand: "bg-brand text-brand-foreground hover:bg-brand-hover",
+        /* на оранжевой обложке, в обеих темах */
+        dark: "bg-[#17171a] text-white hover:bg-[#34343a]",
+        outline: "bg-control text-foreground hover:bg-control-hover",
+        ghost: "hover:bg-surface-2",
+        soft: "bg-brand-soft text-brand-soft-foreground hover:bg-brand-soft/70",
+        danger: "bg-danger-soft text-danger hover:bg-[color-mix(in_srgb,var(--danger-soft)_88%,var(--danger))]",
+        "danger-outline": "bg-danger-soft text-danger hover:bg-[color-mix(in_srgb,var(--danger-soft)_88%,var(--danger))]",
+        /* поверх фото и видео */
+        glass: "border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25",
+        link: "text-muted-foreground hover:text-foreground px-0! h-auto!",
+      },
+      size: {
+        sm: "h-9 rounded-[12px] gap-2 px-[13px]",
+        md: "h-[46px] px-5",
+        lg: "h-[50px] rounded-lg px-[22px] text-base",
+        xl: "h-14 rounded-lg px-[26px] text-[17px]",
+        icon: "size-[46px]",
+        "icon-sm": "size-9 rounded-[12px]",
+      },
+    },
+    defaultVariants: { variant: "primary", size: "md" },
+  },
+);
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+  /** Крутится значок, кнопка не нажимается. Вместе с asChild не работает. */
+  loading?: boolean;
+}
+
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, asChild, loading, disabled, children, ...props }, ref) => {
+    const cls = cn(buttonVariants({ variant, size }), className);
+    if (asChild)
+      return (
+        <Slot.Root ref={ref} className={cls} {...props}>
+          {children}
+        </Slot.Root>
+      );
+    // У кнопки-иконки значок загрузки встаёт на место иконки.
+    const icon = size === "icon" || size === "icon-sm";
+    return (
+      <button ref={ref} className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+        {loading && <Loader2 className="animate-spin" />}
+        {loading && icon ? null : children}
+      </button>
+    );
+  },
+);
+Button.displayName = "Button";
